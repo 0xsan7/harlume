@@ -1,55 +1,53 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WSocsz0Jbirzj8MMsuLTz2tGfIwSj20+ENMWn1z2g6w='; style-src 'sha256-xBMEsShiNCE95SfVe2XTcIARekCfCkwNeunX1kYnd3Q='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rH8SY1u4LH50ze6Rc3a81Brf7TslHNEBmlCBRIWLxZA='; style-src 'sha256-TiFJomFdGPggMq9nHt0IkZzqFFt7ejUu40sxi3uhjJ4='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Harlume is a privacy-first browser network diagnostics tool for turning HAR captures into shareable redirect reports offline.">
 <title>Harlume · Redirect diagnostics</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173f35'/%3E%3Cpath d='M9 16h7l6-7m-6 7 6 7' fill='none' stroke='%23c0e5cf' stroke-width='1.7'/%3E%3Ccircle cx='9' cy='16' r='2.3' fill='%23c0e5cf'/%3E%3Ccircle cx='23' cy='8' r='2.3' fill='%23c0e5cf'/%3E%3Ccircle cx='23' cy='24' r='2.3' fill='none' stroke='%23c0e5cf' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23392353'/%3E%3Cpath d='M9 16h7l6-7m-6 7 6 7' fill='none' stroke='%23ebd9ff' stroke-width='1.7'/%3E%3Ccircle cx='9' cy='16' r='2.3' fill='%23ebd9ff'/%3E%3Ccircle cx='23' cy='8' r='2.3' fill='%23ebd9ff'/%3E%3Ccircle cx='23' cy='24' r='2.3' fill='none' stroke='%23ebd9ff' stroke-width='1.6'/%3E%3C/svg%3E">
 <style>
 :root {
   color-scheme: light;
-  --paper: #f1f4ee;
-  --surface: #fcfdf9;
-  --ink: #182f2b;
-  --muted: #48615a;
-  --line: #c6d2c7;
-  --accent: #18594c;
-  --dark: #173f35;
-  --mint: #dcece1;
+  --paper: #eee9f8;
+  --surface: #faf7ff;
+  --ink: #231831;
+  --muted: #5b4b70;
+  --line: #d5c9e6;
+  --accent: #57358b;
+  --dark: #392353;
+  --accent-tint: #e7d8fc;
   --amber: #6f4616;
   --amber-bg: #f8edda;
-  --danger: #8c3226;
-  --soft: #eef4ec;
-  --drop: #eaf2e8;
-  --drop-line: #739585;
-  --field-line: #8a9f92;
-  --disabled: #596d64;
-  --focus: #255c97;
+  --danger: #912b4f;
+  --soft: #f0e8fa;
+  --drop-line: #857197;
+  --field-line: #8b759f;
+  --disabled: #6a597a;
+  --focus: #683bb9;
   --on-accent: #fff;
-  --selection: #c4e8d5;
+  --selection: #dbc8fc;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #101a17;
-  --surface: #14211d;
-  --ink: #e4eee8;
-  --muted: #adbbb3;
-  --line: #3c5249;
-  --accent: #9ad7bd;
-  --dark: #d1f1e0;
-  --mint: #27443a;
+  --paper: #141020;
+  --surface: #211a30;
+  --ink: #f5efff;
+  --muted: #c4b5d7;
+  --line: #4e405f;
+  --accent: #cda9ff;
+  --dark: #e8d6ff;
+  --accent-tint: #3f2d57;
   --amber: #f3cc94;
   --amber-bg: #3d3021;
-  --danger: #ffb6a9;
-  --soft: #1b2d26;
-  --drop: #1c3028;
-  --drop-line: #628778;
-  --field-line: #678176;
-  --disabled: #9aaba2;
-  --focus: #b4d6ff;
-  --on-accent: #11251d;
-  --selection: #315d48;
+  --danger: #ffb6ce;
+  --soft: #30243f;
+  --drop-line: #8c75a8;
+  --field-line: #927cab;
+  --disabled: #b4a4c6;
+  --focus: #d9bdff;
+  --on-accent: #241333;
+  --selection: #593d79;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -60,14 +58,14 @@ header { background: var(--surface); border-bottom: 1px solid var(--line); }
 header .shell, .site-nav, .brand, .actions, .offline { display: flex; align-items: center; }
 header .shell { min-height: 68px; gap: 20px; }
 .brand { gap: 8px; margin-right: auto; color: var(--ink); text-decoration: none; font: 600 1.8rem/1 Georgia, serif; letter-spacing: -.04em; }
-.brand-mark { width: 34px; height: 34px; color: #e0f4dc; background: #173f35; border-radius: 8px; }
+.brand-mark { width: 34px; height: 34px; color: #ebd9ff; background: #392353; border-radius: 8px; }
 .site-nav { gap: clamp(12px, 1.8vw, 26px); }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .84rem; font-weight: 625; text-decoration: none; }
 .site-nav a:hover, a.outcome:hover { text-decoration: underline; text-underline-offset: 4px; }
 .icon { width: 18px; height: 18px; flex: none; }
 button, select { font: inherit; font-size: .86rem; border-radius: 6px; min-height: 44px; }
 button { display: inline-flex; justify-content: center; align-items: center; gap: 7px; padding: 8px 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--field-line); font-weight: 650; cursor: pointer; }
-button:hover:enabled { background: var(--mint); border-color: var(--accent); }
+button:hover:enabled { background: var(--accent-tint); border-color: var(--accent); }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 button.primary:hover:enabled { background: var(--dark); }
 button:disabled { background: transparent; color: var(--disabled); border-color: var(--line); cursor: default; }
@@ -79,12 +77,11 @@ button:disabled { background: transparent; color: var(--disabled); border-color:
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, .empty h3, #finding { font-family: Georgia, serif; font-weight: 400; text-wrap: balance; }
-.hero { position: relative; isolation: isolate; overflow: hidden; color: #f9f7ff; background: #191230; }
-.silk-art, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-#silk-poster { object-fit: cover; }
+.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: clamp(410px, 37vw, 530px); padding: 46px 40px; color: #f9f7ff; background: #191230; }
+#silk-poster, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#silk-poster { object-fit: cover; z-index: -2; }
 .hero::after { content: ""; background: linear-gradient(90deg, rgba(14,9,34,.79), rgba(14,9,34,.57) 45%, rgba(14,9,34,.05) 75%); z-index: -1; }
-.silk-art { z-index: -2; }
-.hero-inner { min-height: clamp(410px, 37vw, 530px); display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: center; padding-block: 50px 58px; }
+.hero-inner { width: 100%; max-width: 1192px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: center; padding: 0; }
 .hero h1 { color: #fff; font-size: clamp(3.1rem, 5.9vw, 5.7rem); line-height: .99; letter-spacing: -.04em; }
 .hero h1 em { color: #e4d3ff; }
 .hero-copy > p { max-width: 44ch; line-height: 1.55; color: #f1edf9; margin-top: 19px; }
@@ -94,17 +91,15 @@ h1, .empty h3, #finding { font-family: Georgia, serif; font-weight: 400; text-wr
 .open-workspace:hover { background: #e7d9fc; }
 #hero-demo { color: #fff; border: 1px solid #a09ab4; background: #241e39; }
 #hero-demo:hover { background: #3c3158; }
-.specimen { justify-self: center; width: min(100%, 320px); background: #f7f4ed; color: #292431; border-radius: 4px; transform: rotate(2deg); box-shadow: 0 14px 38px #110c2945; }
+.specimen { justify-self: center; width: min(100%, 320px); background: #f2eafb; color: #292431; border-radius: 4px; transform: rotate(2deg); box-shadow: 0 14px 38px #110c2945; }
 .specimen figcaption { display: flex; align-items: center; gap: 9px; padding: 14px 22px; border-bottom: 1px dashed #aaa2b2; color: #53495f; font-size: .8rem; font-weight: 650; }
 .slip-body { padding: 18px 22px 13px; }
 .slip-body > p { font: 1.35rem/1.3 Georgia, serif; }
 .slip-route { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 19px; color: #4d3774; }
 .slip-route code { font: 1.2rem/1.4 ui-monospace, Menlo, monospace; }
 .slip-route svg { width: 42px; }
-.slip-meta { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #d4ced6; padding: 10px 0; font-size: .82rem; }
+.slip-meta { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #d3c1e1; padding: 10px 0; font-size: .82rem; }
 .slip-meta code { font-family: ui-monospace, Menlo, monospace; }
-#motion { position: absolute; right: max(16px, calc((100vw - 1230px) / 2)); bottom: 8px; color: #fff; border-color: transparent; background: #1c1536; font-size: .76rem; min-height: 36px; padding: 7px 12px; }
-#motion:hover:enabled { background: #33294c; }
 .hero :focus-visible { outline-color: white; }
 .intro { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 5px 20px; padding: 26px 0 19px; }
 .intro h2 { font: 400 clamp(1.8rem,3vw,2.5rem)/1.2 Georgia,serif; letter-spacing: -.035em; }
@@ -115,7 +110,7 @@ h3 { font-size: 1rem; }
 .note { color: var(--muted); font-size: .875rem; }
 .source { min-width: 0; padding-top: 15px; border-top: 2px solid var(--accent); }
 .drop { display: grid; justify-items: center; gap: 9px; margin-top: 15px; padding: 20px 12px; background: var(--surface); border: 1px dashed var(--drop-line); border-radius: 10px; text-align: center; }
-.drop[data-dragging] { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--mint); }
+.drop[data-dragging] { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--accent-tint); }
 .file-mark { width: 35px; height: 39px; color: var(--accent); }
 .drop strong { font-size: .98rem; }
 .drop .note { font: .76rem/1.45 ui-monospace, Menlo, Consolas, monospace; }
@@ -131,10 +126,10 @@ select { min-width: 0; width: 100%; padding: 8px; border: 1px solid var(--field-
 .actions button { padding-inline: 10px; }
 .export-status { flex-basis: 100%; color: var(--accent); }
 .export-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; }
-.empty { display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; background: #163e35; color: #f0f4e7; border-radius: 0 0 11px 11px; padding: 28px 20px 32px; }
+.empty { display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; background: #302044; color: #f7f0ff; border-radius: 0 0 11px 11px; padding: 28px 20px 32px; }
 .alias-diagram { width: min(100%, 390px); display: block; height: auto; margin-bottom: 15px; }
 .empty h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.12; letter-spacing: -.03em; }
-.empty .note { margin-top: 9px; max-width: 37ch; color: #c4d9cb; }
+.empty .note { margin-top: 9px; max-width: 37ch; color: #d9caec; }
 .summary { padding: 20px 24px; background: var(--soft); }
 #finding { font-size: clamp(1.55rem, 2.4vw, 2.1rem); line-height: 1.17; letter-spacing: -.025em; }
 #counts { font-weight: 650; color: var(--ink); margin-top: 9px; }
@@ -150,7 +145,7 @@ select { min-width: 0; width: 100%; padding: 8px; border: 1px solid var(--field-
 .route { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; font: .82rem/1.65 ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 .row-id { color: var(--muted); }
 .http-code { color: var(--accent); font-weight: 700; }
-.outcome { width: fit-content; max-width: 100%; font-size: .83rem; background: var(--mint); color: var(--dark); padding: 5px 9px; border-radius: 5px; }
+.outcome { width: fit-content; max-width: 100%; font-size: .83rem; background: var(--accent-tint); color: var(--dark); padding: 5px 9px; border-radius: 5px; }
 a.outcome { text-underline-offset: 3px; }
 .outcome[data-uncertain] { background: var(--amber-bg); color: var(--amber); }
 .no-observations { padding-block: 16px; }
@@ -176,7 +171,8 @@ footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; 
   .site-nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 0 15px; }
   #theme { grid-column: 2; grid-row: 1; }
   .workspace, .guidance { grid-template-columns: minmax(0,1fr); }
-  .hero-inner { grid-template-columns: minmax(0,1fr); gap: 28px; padding-block: 33px 49px; }
+  .hero { padding: 33px 16px; }
+  .hero-inner { grid-template-columns: minmax(0,1fr); gap: 28px; }
   .hero::after { background: linear-gradient(115deg, rgba(14,9,34,.80), rgba(14,9,34,.35) 70%); }
   .hero h1 { font-size: clamp(2.8rem, 10vw, 4.25rem); }
   .hero-copy > p { margin-top: 13px; }
@@ -216,8 +212,7 @@ footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; 
 </div></header>
 <main>
   <section class="hero" aria-labelledby="hero-title">
-    <canvas class="silk-art" id="silk-poster" width="1200" height="520" aria-hidden="true"></canvas>
-    <canvas class="silk-art" id="silk" aria-hidden="true" hidden></canvas>
+    <canvas id="silk-poster" width="1200" height="520" aria-hidden="true"></canvas>
     <div class="hero-inner shell">
       <div class="hero-copy">
         <h1 id="hero-title">Share the signal.<br><em>Leave the secrets.</em></h1>
@@ -237,7 +232,6 @@ footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; 
         </div>
       </figure>
     </div>
-    <button type="button" id="motion" aria-pressed="false" hidden>Play motion</button>
   </section>
   <div class="shell">
   <div class="intro">
@@ -279,18 +273,18 @@ footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; 
       </div>
       <div id="empty" class="empty">
         <svg class="alias-diagram" viewBox="0 0 384 139" role="img" aria-label="Illustration of local aliasing. Raw HAR fields are omitted and endpoints are represented with numbered aliases.">
-          <g fill="none" stroke="#89ae9c" stroke-width="1.3" stroke-linejoin="round">
-            <path d="M18 26h89v65H18z" opacity=".42"/><path d="M24 32h89v65H24z" fill="#163e35"/>
-            <rect x="30" y="38" width="90" height="65" rx="3" fill="#214c40"/>
-            <path d="M45 55h32m5 0h19M45 70h15m5 0h36M45 85h31m5 0h15" stroke="#bdd1be" stroke-width="4"/>
+          <g fill="none" stroke="#a38bbd" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M18 26h89v65H18z" opacity=".42"/><path d="M24 32h89v65H24z" fill="#302044"/>
+            <rect x="30" y="38" width="90" height="65" rx="3" fill="#44305f"/>
+            <path d="M45 55h32m5 0h19M45 70h15m5 0h36M45 85h31m5 0h15" stroke="#d9c4ee" stroke-width="4"/>
             <path d="M120 54h16c15 0 13 16 31 16h8m-55 0h55m-55 16h16c15 0 13-16 31-16h8"/>
-            <circle cx="193" cy="70" r="18" fill="#d4e8ba" stroke="none"/>
-            <path d="M184 70h5l3-6 4 12 3-6h4" stroke="#173f35" stroke-width="2"/>
-            <path d="M211 70h43" stroke="#d4e8ba"/><circle cx="254" cy="70" r="3" fill="#d4e8ba"/>
-            <rect x="263" y="52" width="94" height="36" rx="4" stroke="#b5cba8"/>
+            <circle cx="193" cy="70" r="18" fill="#dbc0ff" stroke="none"/>
+            <path d="M184 70h5l3-6 4 12 3-6h4" stroke="#392353" stroke-width="2"/>
+            <path d="M211 70h43" stroke="#dbc0ff"/><circle cx="254" cy="70" r="3" fill="#dbc0ff"/>
+            <rect x="263" y="52" width="94" height="36" rx="4" stroke="#bb9ddf"/>
           </g>
-          <g text-anchor="middle"><text x="310" y="76" fill="#f0f4e7" font-family="monospace" font-size="17">O1/R1</text>
-            <g fill="#c4d9cb" font-family="system-ui, sans-serif" font-size="12"><text x="75" y="126">HAR fields</text><text x="310" y="126">Report alias</text></g>
+          <g text-anchor="middle"><text x="310" y="76" fill="#f7f0ff" font-family="monospace" font-size="17">O1/R1</text>
+            <g fill="#d9caec" font-family="system-ui, sans-serif" font-size="12"><text x="75" y="126">HAR fields</text><text x="310" y="126">Report alias</text></g>
           </g>
         </svg>
         <h3 id="empty-title">No capture loaded</h3><p id="empty-hint" class="note">Import a HAR or load a synthetic example to see the redirect evidence here.</p>
@@ -547,399 +541,6 @@ function formatReport(r        )         {
   return lines.join("\n");
 }
 
-// Silk preset supplied for Harlume, generated by the 21st.dev Shader Builder.
-const VERT = `attribute vec2 a_position;
-void main() {
-  gl_Position = vec4(a_position, 0.0, 1.0);
-}`
-
-const FRAG = `#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-
-uniform vec3 u_colors[8];
-// Seven packed vectors + eight colour vectors = 15 fragment uniform vectors,
-// one below WebGL1's guaranteed minimum. Macros preserve the public u_* API.
-uniform vec4 u_scene;      // resolution.xy, time, colour count
-uniform vec4 u_shape;      // scale, intensity, paramA, warp
-uniform vec4 u_surface;    // detail, contrast, brightness, saturation
-uniform vec4 u_finish;     // hue, vignette, blur, grain
-uniform vec4 u_transform;  // seed, rotation, drift, OKLab toggle
-uniform vec4 u_space;      // offset.xy, pointer.xy
-uniform vec4 u_cursor;
-
-#define u_resolution u_scene.xy
-#define u_time u_scene.z
-#define u_colorCount u_scene.w
-#define u_scale u_shape.x
-#define u_intensity u_shape.y
-#define u_paramA u_shape.z
-#define u_warp u_shape.w
-#define u_detail u_surface.x
-#define u_contrast u_surface.y
-#define u_brightness u_surface.z
-#define u_saturation u_surface.w
-#define u_hue u_finish.x
-#define u_vignette u_finish.y
-#define u_blur u_finish.z
-#define u_grain u_finish.w
-#ifdef GL_FRAGMENT_PRECISION_HIGH
-#define u_seed u_transform.x
-#else
-// Keep hash inputs inside mediump's guaranteed ±2^14 range.
-#define u_seed mod(u_transform.x, 31.0)
-#endif
-#define u_rotate u_transform.y
-#define u_drift u_transform.z
-#define u_oklab u_transform.w
-#define u_offset u_space.xy
-#define u_mouse u_space.zw
-#define u_cursorPresence u_cursor.x
-#define u_cursorEffect u_cursor.y
-#define u_cursorStrength u_cursor.z
-#define u_cursorRadius u_cursor.w
-
-float hash21(vec2 p) {
-#ifndef GL_FRAGMENT_PRECISION_HIGH
-  p = mod(p, 31.0);
-#endif
-  p = fract(p * vec2(234.34, 435.345));
-  p += dot(p, p + 34.23);
-  return fract(p.x * p.y);
-}
-
-// Even, un-structured white noise for film grain (Dave Hoskins hash12). The
-// multiply hash above is fine for value noise but shows a faint axis-aligned
-// mesh at integer fragment coords, which reads as a net over flat areas.
-float grainHash(vec2 p) {
-  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-  p3 += dot(p3, p3.yzx + 33.33);
-  return fract((p3.x + p3.y) * p3.z);
-}
-
-vec2 hash22(vec2 p) {
-#ifndef GL_FRAGMENT_PRECISION_HIGH
-  p = mod(p, 31.0);
-#endif
-  float n = sin(dot(p, vec2(41.0, 289.0)));
-  return fract(vec2(15731.743, 7892.321) * n);
-}
-
-float noise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
-    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
-    u.y);
-}
-
-float fbm(vec2 p) {
-  float v = 0.0;
-  float a = 0.5;
-  for (int i = 0; i < 5; i++) {
-    v += a * noise(p);
-    p = p * 2.03 + vec2(17.0, 9.2);
-    a *= 0.5;
-  }
-  return v;
-}
-
-// --- OKLab colour mixing (perceptual), gated by u_oklab -----------------------
-vec3 srgbToLinear(vec3 c) {
-  return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)),
-    step(0.04045, c));
-}
-vec3 linearToSrgb(vec3 c) {
-  // max() guards the sRGB branch: out-of-gamut OKLab interpolations can send a
-  // channel negative, and pow(negative, …) is NaN which mix()/step() would
-  // then propagate. The linear branch clips such channels to 0 downstream.
-  return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055,
-    step(0.0031308, c));
-}
-vec3 linToOklab(vec3 c) {
-  float l = 0.4122214708 * c.r + 0.5363325363 * c.g + 0.0514459929 * c.b;
-  float m = 0.2119034982 * c.r + 0.6806995451 * c.g + 0.1073969566 * c.b;
-  float s = 0.0883024619 * c.r + 0.2817188376 * c.g + 0.6299787005 * c.b;
-  l = pow(max(l, 0.0), 1.0 / 3.0);
-  m = pow(max(m, 0.0), 1.0 / 3.0);
-  s = pow(max(s, 0.0), 1.0 / 3.0);
-  return vec3(
-    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
-    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
-    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s);
-}
-vec3 oklabToLin(vec3 c) {
-  float l = c.x + 0.3963377774 * c.y + 0.2158037573 * c.z;
-  float m = c.x - 0.1055613458 * c.y - 0.0638541728 * c.z;
-  float s = c.x - 0.0894841775 * c.y - 1.2914855480 * c.z;
-  l = l * l * l; m = m * m * m; s = s * s * s;
-  return vec3(
-    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s);
-}
-vec3 mixColour(vec3 a, vec3 b, float t) {
-  if (u_oklab > 0.5) {
-    vec3 la = linToOklab(srgbToLinear(a));
-    vec3 lb = linToOklab(srgbToLinear(b));
-    return clamp(linearToSrgb(oklabToLin(mix(la, lb, t))), 0.0, 1.0);
-  }
-  return mix(a, b, t);
-}
-
-// Mix through the recipe colours; x is clamped to 0..1. WebGL1 forbids
-// dynamic uniform indexing in fragment shaders, hence the constant loop.
-vec3 palette(float x) {
-  float n = max(u_colorCount - 1.0, 1.0);
-  float f = clamp(x, 0.0, 1.0) * n;
-  vec3 col = u_colors[0];
-  for (int i = 0; i < 7; i++) {
-    if (float(i) < n)
-      col = mixColour(col, u_colors[i + 1],
-        smoothstep(0.0, 1.0, clamp(f - float(i), 0.0, 1.0)));
-  }
-  return col;
-}
-
-vec3 hueRotate(vec3 col, float a) {
-  const mat3 toYIQ = mat3(0.299, 0.596, 0.211,
-                          0.587, -0.274, -0.523,
-                          0.114, -0.322, 0.312);
-  const mat3 toRGB = mat3(1.0, 1.0, 1.0,
-                          0.956, -0.272, -1.106,
-                          0.621, -0.647, 1.703);
-  vec3 yiq = toYIQ * col;
-  float ca = cos(a), sa = sin(a);
-  yiq = vec3(yiq.x, yiq.y * ca - yiq.z * sa, yiq.y * sa + yiq.z * ca);
-  return toRGB * yiq;
-}
-
-vec3 shade(vec2 uv, vec2 p, float t) {
-  vec2 q = p * 1.6;
-  float amp = 0.25 + u_intensity * 0.85;
-  for (float i = 1.0; i < 5.0; i += 1.0) {
-    q.x += amp / i * cos(i * 2.4 * q.y + t * 0.8 + u_seed);
-    q.y += amp / i * cos(i * 1.7 * q.x + t * 0.6);
-  }
-  return palette(0.5 + 0.5 * sin(q.x + q.y));
-}
-
-void main() {
-  vec2 uv = gl_FragCoord.xy / u_resolution.xy;
-  vec2 screenUv = uv;
-  vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution.xy)
-    / min(u_resolution.x, u_resolution.y);
-  float cursorMask = 0.0;
-
-  // Cursor modes 1–3 are local distortions. Push shifts the same screen-space
-  // coordinates before field transforms, so Zoom/Rotate don't change its feel.
-  if (u_cursorPresence > 0.001) {
-    // u_mouse is normalized to -1..1 in canvas space. Convert it to the same
-    // aspect-corrected screen space as p so effects stay under the cursor.
-    vec2 cursor = (0.5 * u_mouse * u_resolution.xy)
-      / min(u_resolution.x, u_resolution.y);
-    vec2 cursorDelta = p - cursor;
-    if (u_cursorEffect < 0.5) {
-      p += cursor * u_cursorPresence * u_cursorStrength * 0.55;
-    } else {
-      float cursorDistance = length(cursorDelta);
-      vec2 cursorDirection = cursorDelta / max(cursorDistance, 0.0001);
-      cursorMask = u_cursorPresence
-        * (1.0 - smoothstep(0.0, u_cursorRadius, cursorDistance));
-      if (u_cursorEffect < 1.5) {
-        p -= cursorDirection * cursorMask * u_cursorStrength * 0.24;
-      } else if (u_cursorEffect < 2.5) {
-        float cursorAngle = cursorMask * u_cursorStrength * 2.2;
-        float cc = cos(cursorAngle), cs = sin(cursorAngle);
-        p = cursor + mat2(cc, -cs, cs, cc) * cursorDelta;
-      } else if (u_cursorEffect < 3.5) {
-        float ripple = sin(
-          cursorDistance / max(u_cursorRadius, 0.001) * 18.0 - u_time * 5.0);
-        p -= cursorDirection * ripple * cursorMask * u_cursorStrength * 0.07;
-      }
-    }
-  }
-
-  // Keep presets that read uv (rather than p) in the same warped space.
-  uv = p * min(u_resolution.x, u_resolution.y) / u_resolution.xy + 0.5;
-  p *= u_scale;
-  // Field transform: rotate, pan, pointer push, slow drift.
-  if (abs(u_rotate) > 0.0001) {
-    float cr = cos(u_rotate), sr = sin(u_rotate);
-    p = mat2(cr, -sr, sr, cr) * p;
-  }
-  p += u_offset;
-  if (u_drift > 0.0001)
-    p += u_drift * vec2(sin(u_time * 0.31), cos(u_time * 0.23));
-  // Organic domain warp.
-  if (u_warp > 0.0) {
-    p += u_warp * (vec2(
-      fbm(p * u_detail + u_seed),
-      fbm(p * u_detail + vec2(5.2, 1.3))) - 0.5);
-  }
-  // Shade, with an optional soft 5-tap blur.
-  vec3 col;
-  if (u_blur > 0.0) {
-    float e = u_blur;
-    float pe = e * u_scale;
-    vec2 uvE = vec2(e) * min(u_resolution.x, u_resolution.y) / u_resolution.xy;
-    col  = shade(uv, p, u_time) * 0.36;
-    col += shade(uv + vec2(uvE.x, 0.0), p + vec2(pe, 0.0), u_time) * 0.16;
-    col += shade(uv - vec2(uvE.x, 0.0), p - vec2(pe, 0.0), u_time) * 0.16;
-    col += shade(uv + vec2(0.0, uvE.y), p + vec2(0.0, pe), u_time) * 0.16;
-    col += shade(uv - vec2(0.0, uvE.y), p - vec2(0.0, pe), u_time) * 0.16;
-  } else {
-    col = shade(uv, p, u_time);
-  }
-  // Post: contrast, saturation, hue, brightness, vignette, grain.
-  if (abs(u_contrast - 1.0) > 0.0001)
-    col = (col - 0.5) * u_contrast + 0.5;
-  if (abs(u_saturation - 1.0) > 0.0001) {
-    float luma = dot(col, vec3(0.299, 0.587, 0.114));
-    col = mix(vec3(luma), col, u_saturation);
-  }
-  if (abs(u_hue) > 0.0001)
-    col = hueRotate(col, u_hue);
-  if (abs(u_brightness) > 0.0001)
-    col += u_brightness;
-  if (u_vignette > 0.0001) {
-    float vd = length(screenUv - 0.5) * 1.41421356;
-    col *= 1.0 - u_vignette * smoothstep(0.35, 1.0, vd);
-  }
-  if (u_cursorPresence > 0.001 && u_cursorEffect > 3.5)
-    col += (vec3(0.18) + col * 0.12) * cursorMask * u_cursorStrength;
-  if (u_grain > 0.0001)
-    col += (grainHash(
-      gl_FragCoord.xy + vec2(u_seed * 17.0, u_seed * 31.0)) - 0.5) * u_grain;
-  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
-}
-`
-
-// The attachment's Silk recipe, using its eight palette slots and packed WebGL 1 uniforms.
-function silkPainter(canvas                   ) {
-  const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" });
-  if (!gl) return;
-  const program = gl.createProgram();
-  if (!program) return;
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]         ) {
-    const shader = gl.createShader(type);
-    if (!shader) { gl.deleteProgram(program); return; }
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { gl.deleteProgram(program); return; }
-  gl.useProgram(program);
-  const buffer = gl.createBuffer();
-  if (!buffer) { gl.deleteProgram(program); return; }
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
-  const position = gl.getAttribLocation(program, "a_position");
-  gl.enableVertexAttribArray(position);
-  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-  const uniform = (name        ) => gl.getUniformLocation(program, "u_" + name);
-  const colors = [2,1,10, 4,5,46, 61,44,141, 145,107,191];
-  while (colors.length < 24) colors.push(145,107,191);
-  gl.uniform3fv(uniform("colors[0]"), new Float32Array(colors.map(channel => channel / 255)));
-  gl.uniform4f(uniform("shape"), 1.260, .350, .280, 0);
-  gl.uniform4f(uniform("surface"), 1.824, 1.167, 0, 1);
-  gl.uniform4f(uniform("finish"), 0, .150, .0072, .042);
-  gl.uniform4f(uniform("transform"), 120, 0, .148, 0);
-  const scene = uniform("scene"), space = uniform("space"), cursor = uniform("cursor");
-  return (time        , x        , y        , presence        ) => {
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform4f(scene, canvas.width, canvas.height, time * -.575, 4);
-    gl.uniform4f(space, .090, .150, x, y);
-    gl.uniform4f(cursor, presence, 2, .730, .365);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  };
-}
-
-function setupSilk() {
-  const hero = document.querySelector             (".hero") ;
-  const poster = hero.querySelector                   ("#silk-poster") ;
-  const encoded = document.querySelector                     ("#poster-bytes") .content.textContent ;
-  const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
-  if (typeof createImageBitmap === "function") {
-    void createImageBitmap(new Blob([bytes], { type: "image/webp" })).then(bitmap => {
-      poster.getContext("2d")?.drawImage(bitmap, 0, 0);
-      bitmap.close();
-    }).catch(() => { /* The solid hero background also supports the text. */ });
-  }
-  const canvas = hero.querySelector                   ("#silk") ;
-  const toggle = hero.querySelector                   ("#motion") ;
-  let paint                                ;
-  let playing = false;
-  let inView = false;
-  let frame = 0;
-  let elapsed = 0;
-  let last = 0;
-  let x = 0, y = 0, presence = 0;
-  function render(now        ) {
-    if (now - last >= 1000 / 24) {
-      elapsed += last ? Math.min((now - last) / 1000, .12) : 0;
-      last = now;
-      paint?.(elapsed, x, y, presence);
-    }
-    frame = requestAnimationFrame(render);
-  }
-  function sync() {
-    cancelAnimationFrame(frame);
-    last = 0;
-    if (playing && inView && !document.hidden) frame = requestAnimationFrame(render);
-    if (toggle.disabled) return;
-    toggle.textContent = playing ? "Pause motion" : "Play motion";
-    toggle.setAttribute("aria-pressed", String(playing));
-  }
-  function resize() {
-    const scale = Math.min(1, Math.sqrt(320000 / Math.max(1, hero.clientWidth * hero.clientHeight)));
-    canvas.width = Math.max(1, Math.round(hero.clientWidth * scale));
-    canvas.height = Math.max(1, Math.round(hero.clientHeight * scale));
-    paint?.(elapsed, x, y, presence);
-  }
-  function fallback() {
-    playing = false;
-    sync();
-    canvas.hidden = true;
-    toggle.textContent = "Motion unavailable";
-    toggle.disabled = true;
-  }
-  toggle.addEventListener("click", () => {
-    if (!paint) {
-      paint = silkPainter(canvas);
-      if (!paint) { fallback(); return; }
-      resize();
-      canvas.hidden = false;
-    }
-    playing = !playing;
-    sync();
-  });
-  canvas.addEventListener("webglcontextlost", fallback);
-  hero.addEventListener("pointermove", event => {
-    if (!playing || event.pointerType !== "mouse") return;
-    const bounds = hero.getBoundingClientRect();
-    x = 2 * (event.clientX - bounds.left) / bounds.width - 1;
-    y = 1 - 2 * (event.clientY - bounds.top) / bounds.height;
-    presence = 1;
-  });
-  hero.addEventListener("pointerleave", () => { presence = 0; });
-  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }).observe(hero);
-  new ResizeObserver(() => { if (paint) resize(); }).observe(hero);
-  document.addEventListener("visibilitychange", sync);
-  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", event => {
-    if (event.matches) { playing = false; sync(); }
-  });
-  toggle.hidden = false;
-}
-
-
-
 
 const file = document.querySelector                  ("#capture") ;
 const choose = document.querySelector                   ("#choose") ;
@@ -1186,6 +787,15 @@ document.querySelector("#hero-demo") .addEventListener("click", async () => {
   await inspect(undefined, example.value);
   document.querySelector             ("#report-label") .focus();
 });
-setupSilk();
+// Draw the bundled still once without opening a resource URL.
+if (typeof createImageBitmap === "function") {
+  const poster = document.querySelector                   ("#silk-poster") ;
+  const encoded = document.querySelector                     ("#poster-bytes") .content.textContent ;
+  const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+  void createImageBitmap(new Blob([bytes], { type: "image/webp" })).then(bitmap => {
+    poster.getContext("2d")?.drawImage(bitmap, 0, 0);
+    bitmap.close();
+  }).catch(() => { /* The solid violet background remains readable. */ });
+}
 
 })();</script></body></html>

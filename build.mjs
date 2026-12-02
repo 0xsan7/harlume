@@ -9,11 +9,9 @@ const read = async name => (await readFile(path(name), "utf8")).replace(/\r\n/g,
 const hash = s => createHash("sha256").update(s).digest("base64");
 const engine = (await read("src/redirects.ts")).replace(/^export /gm, "");
 const appImport = 'import { analyze, formatReport, maxBytes } from "./redirects.ts";\n';
-const silkImport = 'import { setupSilk } from "./silk.ts";';
-const silk = (await read("src/silk.ts")).replace(/^export /gm, "");
 const app = await read("src/app.ts");
-if (!app.startsWith(appImport) || !app.includes(silkImport)) throw new Error("Unexpected browser entry import");
-const script = '(() => {\n"use strict";\n' + stripTypeScriptTypes(engine + "\n" + silk + "\n" + app.slice(appImport.length).replace(silkImport, "")) + '\n})();';
+if (!app.startsWith(appImport)) throw new Error("Unexpected browser entry import");
+const script = '(() => {\n"use strict";\n' + stripTypeScriptTypes(engine + "\n" + app.slice(appImport.length)) + '\n})();';
 if (/<\/script/i.test(script)) throw new Error("Inline script delimiter in bundle");
 new Script(script, { filename: "Harlume inline script" });
 const page = await read("src/page.html");

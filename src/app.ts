@@ -1,7 +1,5 @@
 import { analyze, formatReport, maxBytes } from "./redirects.ts";
 
-import { setupSilk } from "./silk.ts";
-
 const file = document.querySelector<HTMLInputElement>("#capture")!;
 const choose = document.querySelector<HTMLButtonElement>("#choose")!;
 const drop = document.querySelector<HTMLElement>("#drop")!;
@@ -247,4 +245,13 @@ document.querySelector("#hero-demo")!.addEventListener("click", async () => {
   await inspect(undefined, example.value);
   document.querySelector<HTMLElement>("#report-label")!.focus();
 });
-setupSilk();
+// Draw the bundled still once without opening a resource URL.
+if (typeof createImageBitmap === "function") {
+  const poster = document.querySelector<HTMLCanvasElement>("#silk-poster")!;
+  const encoded = document.querySelector<HTMLTemplateElement>("#poster-bytes")!.content.textContent!;
+  const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+  void createImageBitmap(new Blob([bytes], { type: "image/webp" })).then(bitmap => {
+    poster.getContext("2d")?.drawImage(bitmap, 0, 0);
+    bitmap.close();
+  }).catch(() => { /* The solid violet background remains readable. */ });
+}

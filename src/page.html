@@ -5,51 +5,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Harlume is a privacy-first browser network diagnostics tool for turning HAR captures into shareable redirect reports offline.">
 <title>Harlume · Redirect diagnostics</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173f35'/%3E%3Cpath d='M9 16h7l6-7m-6 7 6 7' fill='none' stroke='%23c0e5cf' stroke-width='1.7'/%3E%3Ccircle cx='9' cy='16' r='2.3' fill='%23c0e5cf'/%3E%3Ccircle cx='23' cy='8' r='2.3' fill='%23c0e5cf'/%3E%3Ccircle cx='23' cy='24' r='2.3' fill='none' stroke='%23c0e5cf' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23392353'/%3E%3Cpath d='M9 16h7l6-7m-6 7 6 7' fill='none' stroke='%23ebd9ff' stroke-width='1.7'/%3E%3Ccircle cx='9' cy='16' r='2.3' fill='%23ebd9ff'/%3E%3Ccircle cx='23' cy='8' r='2.3' fill='%23ebd9ff'/%3E%3Ccircle cx='23' cy='24' r='2.3' fill='none' stroke='%23ebd9ff' stroke-width='1.6'/%3E%3C/svg%3E">
 <style>
 :root {
   color-scheme: light;
-  --paper: #f1f4ee;
-  --surface: #fcfdf9;
-  --ink: #182f2b;
-  --muted: #48615a;
-  --line: #c6d2c7;
-  --accent: #18594c;
-  --dark: #173f35;
-  --mint: #dcece1;
+  --paper: #eee9f8;
+  --surface: #faf7ff;
+  --ink: #231831;
+  --muted: #5b4b70;
+  --line: #d5c9e6;
+  --accent: #57358b;
+  --dark: #392353;
+  --accent-tint: #e7d8fc;
   --amber: #6f4616;
   --amber-bg: #f8edda;
-  --danger: #8c3226;
-  --soft: #eef4ec;
-  --drop: #eaf2e8;
-  --drop-line: #739585;
-  --field-line: #8a9f92;
-  --disabled: #596d64;
-  --focus: #255c97;
+  --danger: #912b4f;
+  --soft: #f0e8fa;
+  --drop-line: #857197;
+  --field-line: #8b759f;
+  --disabled: #6a597a;
+  --focus: #683bb9;
   --on-accent: #fff;
-  --selection: #c4e8d5;
+  --selection: #dbc8fc;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #101a17;
-  --surface: #14211d;
-  --ink: #e4eee8;
-  --muted: #adbbb3;
-  --line: #3c5249;
-  --accent: #9ad7bd;
-  --dark: #d1f1e0;
-  --mint: #27443a;
+  --paper: #141020;
+  --surface: #211a30;
+  --ink: #f5efff;
+  --muted: #c4b5d7;
+  --line: #4e405f;
+  --accent: #cda9ff;
+  --dark: #e8d6ff;
+  --accent-tint: #3f2d57;
   --amber: #f3cc94;
   --amber-bg: #3d3021;
-  --danger: #ffb6a9;
-  --soft: #1b2d26;
-  --drop: #1c3028;
-  --drop-line: #628778;
-  --field-line: #678176;
-  --disabled: #9aaba2;
-  --focus: #b4d6ff;
-  --on-accent: #11251d;
-  --selection: #315d48;
+  --danger: #ffb6ce;
+  --soft: #30243f;
+  --drop-line: #8c75a8;
+  --field-line: #927cab;
+  --disabled: #b4a4c6;
+  --focus: #d9bdff;
+  --on-accent: #241333;
+  --selection: #593d79;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -60,14 +58,14 @@ header { background: var(--surface); border-bottom: 1px solid var(--line); }
 header .shell, .site-nav, .brand, .actions, .offline { display: flex; align-items: center; }
 header .shell { min-height: 68px; gap: 20px; }
 .brand { gap: 8px; margin-right: auto; color: var(--ink); text-decoration: none; font: 600 1.8rem/1 Georgia, serif; letter-spacing: -.04em; }
-.brand-mark { width: 34px; height: 34px; color: #e0f4dc; background: #173f35; border-radius: 8px; }
+.brand-mark { width: 34px; height: 34px; color: #ebd9ff; background: #392353; border-radius: 8px; }
 .site-nav { gap: clamp(12px, 1.8vw, 26px); }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .84rem; font-weight: 625; text-decoration: none; }
 .site-nav a:hover, a.outcome:hover { text-decoration: underline; text-underline-offset: 4px; }
 .icon { width: 18px; height: 18px; flex: none; }
 button, select { font: inherit; font-size: .86rem; border-radius: 6px; min-height: 44px; }
 button { display: inline-flex; justify-content: center; align-items: center; gap: 7px; padding: 8px 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--field-line); font-weight: 650; cursor: pointer; }
-button:hover:enabled { background: var(--mint); border-color: var(--accent); }
+button:hover:enabled { background: var(--accent-tint); border-color: var(--accent); }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 button.primary:hover:enabled { background: var(--dark); }
 button:disabled { background: transparent; color: var(--disabled); border-color: var(--line); cursor: default; }
@@ -79,12 +77,11 @@ button:disabled { background: transparent; color: var(--disabled); border-color:
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, .empty h3, #finding { font-family: Georgia, serif; font-weight: 400; text-wrap: balance; }
-.hero { position: relative; isolation: isolate; overflow: hidden; color: #f9f7ff; background: #191230; }
-.silk-art, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-#silk-poster { object-fit: cover; }
+.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: clamp(410px, 37vw, 530px); padding: 46px 40px; color: #f9f7ff; background: #191230; }
+#silk-poster, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#silk-poster { object-fit: cover; z-index: -2; }
 .hero::after { content: ""; background: linear-gradient(90deg, rgba(14,9,34,.79), rgba(14,9,34,.57) 45%, rgba(14,9,34,.05) 75%); z-index: -1; }
-.silk-art { z-index: -2; }
-.hero-inner { min-height: clamp(410px, 37vw, 530px); display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: center; padding-block: 50px 58px; }
+.hero-inner { width: 100%; max-width: 1192px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: center; padding: 0; }
 .hero h1 { color: #fff; font-size: clamp(3.1rem, 5.9vw, 5.7rem); line-height: .99; letter-spacing: -.04em; }
 .hero h1 em { color: #e4d3ff; }
 .hero-copy > p { max-width: 44ch; line-height: 1.55; color: #f1edf9; margin-top: 19px; }
@@ -94,17 +91,15 @@ h1, .empty h3, #finding { font-family: Georgia, serif; font-weight: 400; text-wr
 .open-workspace:hover { background: #e7d9fc; }
 #hero-demo { color: #fff; border: 1px solid #a09ab4; background: #241e39; }
 #hero-demo:hover { background: #3c3158; }
-.specimen { justify-self: center; width: min(100%, 320px); background: #f7f4ed; color: #292431; border-radius: 4px; transform: rotate(2deg); box-shadow: 0 14px 38px #110c2945; }
+.specimen { justify-self: center; width: min(100%, 320px); background: #f2eafb; color: #292431; border-radius: 4px; transform: rotate(2deg); box-shadow: 0 14px 38px #110c2945; }
 .specimen figcaption { display: flex; align-items: center; gap: 9px; padding: 14px 22px; border-bottom: 1px dashed #aaa2b2; color: #53495f; font-size: .8rem; font-weight: 650; }
 .slip-body { padding: 18px 22px 13px; }
 .slip-body > p { font: 1.35rem/1.3 Georgia, serif; }
 .slip-route { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 19px; color: #4d3774; }
 .slip-route code { font: 1.2rem/1.4 ui-monospace, Menlo, monospace; }
 .slip-route svg { width: 42px; }
-.slip-meta { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #d4ced6; padding: 10px 0; font-size: .82rem; }
+.slip-meta { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #d3c1e1; padding: 10px 0; font-size: .82rem; }
 .slip-meta code { font-family: ui-monospace, Menlo, monospace; }
-#motion { position: absolute; right: max(16px, calc((100vw - 1230px) / 2)); bottom: 8px; color: #fff; border-color: transparent; background: #1c1536; font-size: .76rem; min-height: 36px; padding: 7px 12px; }
-#motion:hover:enabled { background: #33294c; }
 .hero :focus-visible { outline-color: white; }
 .intro { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 5px 20px; padding: 26px 0 19px; }
 .intro h2 { font: 400 clamp(1.8rem,3vw,2.5rem)/1.2 Georgia,serif; letter-spacing: -.035em; }
@@ -115,7 +110,7 @@ h3 { font-size: 1rem; }
 .note { color: var(--muted); font-size: .875rem; }
 .source { min-width: 0; padding-top: 15px; border-top: 2px solid var(--accent); }
 .drop { display: grid; justify-items: center; gap: 9px; margin-top: 15px; padding: 20px 12px; background: var(--surface); border: 1px dashed var(--drop-line); border-radius: 10px; text-align: center; }
-.drop[data-dragging] { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--mint); }
+.drop[data-dragging] { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--accent-tint); }
 .file-mark { width: 35px; height: 39px; color: var(--accent); }
 .drop strong { font-size: .98rem; }
 .drop .note { font: .76rem/1.45 ui-monospace, Menlo, Consolas, monospace; }
@@ -131,10 +126,10 @@ select { min-width: 0; width: 100%; padding: 8px; border: 1px solid var(--field-
 .actions button { padding-inline: 10px; }
 .export-status { flex-basis: 100%; color: var(--accent); }
 .export-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; }
-.empty { display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; background: #163e35; color: #f0f4e7; border-radius: 0 0 11px 11px; padding: 28px 20px 32px; }
+.empty { display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; background: #302044; color: #f7f0ff; border-radius: 0 0 11px 11px; padding: 28px 20px 32px; }
 .alias-diagram { width: min(100%, 390px); display: block; height: auto; margin-bottom: 15px; }
 .empty h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.12; letter-spacing: -.03em; }
-.empty .note { margin-top: 9px; max-width: 37ch; color: #c4d9cb; }
+.empty .note { margin-top: 9px; max-width: 37ch; color: #d9caec; }
 .summary { padding: 20px 24px; background: var(--soft); }
 #finding { font-size: clamp(1.55rem, 2.4vw, 2.1rem); line-height: 1.17; letter-spacing: -.025em; }
 #counts { font-weight: 650; color: var(--ink); margin-top: 9px; }
@@ -150,7 +145,7 @@ select { min-width: 0; width: 100%; padding: 8px; border: 1px solid var(--field-
 .route { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; font: .82rem/1.65 ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 .row-id { color: var(--muted); }
 .http-code { color: var(--accent); font-weight: 700; }
-.outcome { width: fit-content; max-width: 100%; font-size: .83rem; background: var(--mint); color: var(--dark); padding: 5px 9px; border-radius: 5px; }
+.outcome { width: fit-content; max-width: 100%; font-size: .83rem; background: var(--accent-tint); color: var(--dark); padding: 5px 9px; border-radius: 5px; }
 a.outcome { text-underline-offset: 3px; }
 .outcome[data-uncertain] { background: var(--amber-bg); color: var(--amber); }
 .no-observations { padding-block: 16px; }
@@ -176,7 +171,8 @@ footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; 
   .site-nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 0 15px; }
   #theme { grid-column: 2; grid-row: 1; }
   .workspace, .guidance { grid-template-columns: minmax(0,1fr); }
-  .hero-inner { grid-template-columns: minmax(0,1fr); gap: 28px; padding-block: 33px 49px; }
+  .hero { padding: 33px 16px; }
+  .hero-inner { grid-template-columns: minmax(0,1fr); gap: 28px; }
   .hero::after { background: linear-gradient(115deg, rgba(14,9,34,.80), rgba(14,9,34,.35) 70%); }
   .hero h1 { font-size: clamp(2.8rem, 10vw, 4.25rem); }
   .hero-copy > p { margin-top: 13px; }
@@ -216,8 +212,7 @@ footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; 
 </div></header>
 <main>
   <section class="hero" aria-labelledby="hero-title">
-    <canvas class="silk-art" id="silk-poster" width="1200" height="520" aria-hidden="true"></canvas>
-    <canvas class="silk-art" id="silk" aria-hidden="true" hidden></canvas>
+    <canvas id="silk-poster" width="1200" height="520" aria-hidden="true"></canvas>
     <div class="hero-inner shell">
       <div class="hero-copy">
         <h1 id="hero-title">Share the signal.<br><em>Leave the secrets.</em></h1>
@@ -237,7 +232,6 @@ footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; 
         </div>
       </figure>
     </div>
-    <button type="button" id="motion" aria-pressed="false" hidden>Play motion</button>
   </section>
   <div class="shell">
   <div class="intro">
@@ -279,18 +273,18 @@ footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; 
       </div>
       <div id="empty" class="empty">
         <svg class="alias-diagram" viewBox="0 0 384 139" role="img" aria-label="Illustration of local aliasing. Raw HAR fields are omitted and endpoints are represented with numbered aliases.">
-          <g fill="none" stroke="#89ae9c" stroke-width="1.3" stroke-linejoin="round">
-            <path d="M18 26h89v65H18z" opacity=".42"/><path d="M24 32h89v65H24z" fill="#163e35"/>
-            <rect x="30" y="38" width="90" height="65" rx="3" fill="#214c40"/>
-            <path d="M45 55h32m5 0h19M45 70h15m5 0h36M45 85h31m5 0h15" stroke="#bdd1be" stroke-width="4"/>
+          <g fill="none" stroke="#a38bbd" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M18 26h89v65H18z" opacity=".42"/><path d="M24 32h89v65H24z" fill="#302044"/>
+            <rect x="30" y="38" width="90" height="65" rx="3" fill="#44305f"/>
+            <path d="M45 55h32m5 0h19M45 70h15m5 0h36M45 85h31m5 0h15" stroke="#d9c4ee" stroke-width="4"/>
             <path d="M120 54h16c15 0 13 16 31 16h8m-55 0h55m-55 16h16c15 0 13-16 31-16h8"/>
-            <circle cx="193" cy="70" r="18" fill="#d4e8ba" stroke="none"/>
-            <path d="M184 70h5l3-6 4 12 3-6h4" stroke="#173f35" stroke-width="2"/>
-            <path d="M211 70h43" stroke="#d4e8ba"/><circle cx="254" cy="70" r="3" fill="#d4e8ba"/>
-            <rect x="263" y="52" width="94" height="36" rx="4" stroke="#b5cba8"/>
+            <circle cx="193" cy="70" r="18" fill="#dbc0ff" stroke="none"/>
+            <path d="M184 70h5l3-6 4 12 3-6h4" stroke="#392353" stroke-width="2"/>
+            <path d="M211 70h43" stroke="#dbc0ff"/><circle cx="254" cy="70" r="3" fill="#dbc0ff"/>
+            <rect x="263" y="52" width="94" height="36" rx="4" stroke="#bb9ddf"/>
           </g>
-          <g text-anchor="middle"><text x="310" y="76" fill="#f0f4e7" font-family="monospace" font-size="17">O1/R1</text>
-            <g fill="#c4d9cb" font-family="system-ui, sans-serif" font-size="12"><text x="75" y="126">HAR fields</text><text x="310" y="126">Report alias</text></g>
+          <g text-anchor="middle"><text x="310" y="76" fill="#f7f0ff" font-family="monospace" font-size="17">O1/R1</text>
+            <g fill="#d9caec" font-family="system-ui, sans-serif" font-size="12"><text x="75" y="126">HAR fields</text><text x="310" y="126">Report alias</text></g>
           </g>
         </svg>
         <h3 id="empty-title">No capture loaded</h3><p id="empty-hint" class="note">Import a HAR or load a synthetic example to see the redirect evidence here.</p>

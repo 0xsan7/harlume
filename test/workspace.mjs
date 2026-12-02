@@ -68,7 +68,7 @@ try {
     for (const [selector, ratio] of await contrastPairs()) assert.ok(ratio >= 4.5, theme + ": " + selector + " contrast " + ratio);
     if (process.env.HARLUME_WORKSPACE_SCREENS) {
       const sample = await browser.newPage({ offline: true, colorScheme: theme, reducedMotion: "reduce",
-        viewport: { width: viewport.width, height: viewport.width > 820 ? 1010 : 1450 } });
+        viewport: { width: viewport.width, height: viewport.width > 820 ? 1100 : viewport.width > 375 ? 1450 : 1650 } });
       await sample.goto(app);
       await sample.locator("#example").selectOption(theme === "light" ? "truncated" : "loop");
       await sample.locator("#demo").click();

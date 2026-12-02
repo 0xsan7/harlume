@@ -1,5 +1,7 @@
 import { analyze, formatReport, maxBytes } from "./redirects.ts";
 
+import { setupSilk } from "./silk.ts";
+
 const file = document.querySelector<HTMLInputElement>("#capture")!;
 const choose = document.querySelector<HTMLButtonElement>("#choose")!;
 const drop = document.querySelector<HTMLElement>("#drop")!;
@@ -26,11 +28,12 @@ const reset = document.querySelector<HTMLButtonElement>("#reset")!;
 let selection = 0;
 
 const theme = document.querySelector<HTMLButtonElement>("#theme")!;
+const themeLabel = theme.querySelector<HTMLElement>(".sr-only")!;
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 let manuallySetTheme = false;
 function setTheme(dark: boolean) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  theme.textContent = dark ? "Light mode" : "Dark mode";
+  themeLabel.textContent = dark ? "Light mode" : "Dark mode";
 }
 setTheme(systemTheme.matches);
 theme.hidden = false;
@@ -97,7 +100,10 @@ function showReport(input: string, synthetic: boolean) {
     number.className = "row-id";
     number.textContent = `#${index + 1} `;
     const target = step.to ? `O${step.to.origin}/R${step.to.route}` : "unknown";
-    route.append(number, `O${step.from.origin}/R${step.from.route} · HTTP ${step.status} → ${target}`);
+    const httpCode = document.createElement("span");
+    httpCode.className = "http-code";
+    httpCode.textContent = `HTTP ${step.status}`;
+    route.append(number, `O${step.from.origin}/R${step.from.route} · `, httpCode, ` → ${target}`);
     const outcome = step.nextStep === undefined ? document.createElement("span") : document.createElement("a");
     outcome.className = "outcome";
     outcome.toggleAttribute("data-uncertain", step.evidence !== "matched" || step.nextStatus === 0);
@@ -235,3 +241,10 @@ saveText.addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   exportStatus.textContent = "Report download requested.";
 });
+
+document.querySelector("#hero-demo")!.addEventListener("click", async () => {
+  example.value = "success";
+  await inspect(undefined, example.value);
+  document.querySelector<HTMLElement>("#report-label")!.focus();
+});
+setupSilk();

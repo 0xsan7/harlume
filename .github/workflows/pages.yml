@@ -36,21 +36,14 @@ jobs:
         env:
           ROLLBACK_SHA: ${{ inputs.revision }}
         run: |
-          node scripts/stage-pages.mjs "${{ runner.temp }}/pages-current"
           if [ -z "$ROLLBACK_SHA" ]; then
-            mv "${{ runner.temp }}/pages-current" "${{ runner.temp }}/pages"
-            exit
+            node scripts/stage-pages.mjs "$RUNNER_TEMP/pages"
+          else
+            [[ "$ROLLBACK_SHA" =~ ^[0-9a-f]{40}$ ]]
+            git merge-base --is-ancestor "$ROLLBACK_SHA" HEAD
+            git worktree add --detach "$RUNNER_TEMP/rollback" "$ROLLBACK_SHA"
+            node scripts/stage-pages.mjs "$RUNNER_TEMP/pages" "$RUNNER_TEMP/rollback"
           fi
-          [[ "$ROLLBACK_SHA" =~ ^[0-9a-f]{40}$ ]]
-          git merge-base --is-ancestor "$ROLLBACK_SHA" HEAD
-          git worktree add --detach "${{ runner.temp }}/rollback" "$ROLLBACK_SHA"
-          (
-            cd "${{ runner.temp }}/rollback"
-            node test/verify-build.mjs
-            mkdir "${{ runner.temp }}/pages"
-            cp Harlume.html Harlume.html.sha256 LICENSE "${{ runner.temp }}/pages/"
-            cp Harlume.html "${{ runner.temp }}/pages/index.html"
-          )
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

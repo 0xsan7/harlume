@@ -1,0 +1,9 @@
+Harlume / HTTP redirects
+No repeated redirect instruction pattern identified.
+Recorded redirect responses: 2. Some follow-up evidence is incomplete.
+
+#1  O1/R1  302 → O2/R2  ·  ambiguous
+#2  O2/R2  302 → O1/R3  ·  no candidate follow-up
+
+O = origin, R = exact endpoint within this report.
+Rows show recorded responses and targets. Follow-ups are inferred. Browser navigation causality and root cause are unverified.

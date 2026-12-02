@@ -1,0 +1,10 @@
+Harlume / HTTP redirects
+Repeated redirect instructions along inferred follow-ups. Browser navigation causality is unverified.
+Recorded redirect responses: 3. Some follow-up evidence is incomplete.
+
+#1  O1/R1  302 → O2/R2  ·  candidate follow-up #2
+#2  O2/R2  302 → O1/R1  ·  candidate follow-up #3
+#3  O1/R1  302 → O2/R2  ·  no candidate follow-up
+
+O = origin, R = exact endpoint within this report.
+Rows show recorded responses and targets. Follow-ups are inferred. Browser navigation causality and root cause are unverified.

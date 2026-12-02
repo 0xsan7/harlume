@@ -67,8 +67,14 @@ try {
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const [selector, ratio] of await contrastPairs()) assert.ok(ratio >= 4.5, theme + ": " + selector + " contrast " + ratio);
     if (process.env.HARLUME_WORKSPACE_SCREENS) {
-      await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
-      await page.screenshot({ path: process.env.HARLUME_WORKSPACE_SCREENS + "/" + viewport.width + "-" + theme + ".png" });
+      const sample = await browser.newPage({ offline: true, colorScheme: theme, reducedMotion: "reduce",
+        viewport: { width: viewport.width, height: viewport.width > 820 ? 1010 : 1450 } });
+      await sample.goto(app);
+      await sample.locator("#example").selectOption(theme === "light" ? "truncated" : "loop");
+      await sample.locator("#demo").click();
+      await sample.mouse.move(1, 1);
+      await sample.screenshot({ path: process.env.HARLUME_WORKSPACE_SCREENS + "/" + viewport.width + "-" + theme + ".png" });
+      await sample.close();
     }
   }
 

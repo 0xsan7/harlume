@@ -1,5 +1,11 @@
 name: Optional GitHub Pages
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full commit SHA on main for rollback. Leave blank to deploy the selected main revision.
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -21,20 +27,33 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - run: node test/verify-build.mjs
-      - uses: actions/configure-pages@v5
-      - name: Stage only the verified HTML and checksum
+      - name: Stage selected verified artifact
+        env:
+          ROLLBACK_SHA: ${{ inputs.revision }}
         run: |
-          mkdir pages
-          cp Harlume.html pages/index.html
-          cp Harlume.html pages/Harlume.html
-          cp Harlume.html.sha256 pages/
+          node scripts/stage-pages.mjs "${{ runner.temp }}/pages-current"
+          if [ -z "$ROLLBACK_SHA" ]; then
+            mv "${{ runner.temp }}/pages-current" "${{ runner.temp }}/pages"
+            exit
+          fi
+          [[ "$ROLLBACK_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$ROLLBACK_SHA" HEAD
+          git worktree add --detach "${{ runner.temp }}/rollback" "$ROLLBACK_SHA"
+          (
+            cd "${{ runner.temp }}/rollback"
+            node test/verify-build.mjs
+            mkdir "${{ runner.temp }}/pages"
+            cp Harlume.html Harlume.html.sha256 LICENSE "${{ runner.temp }}/pages/"
+            cp Harlume.html "${{ runner.temp }}/pages/index.html"
+          )
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: pages
+          path: ${{ runner.temp }}/pages
       - id: deployment
         uses: actions/deploy-pages@v4

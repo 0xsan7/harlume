@@ -1,0 +1,22 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Engine and audit regressions
+        run: node --test test/engine.test.mjs audit/engine.test.mjs
+      - name: Strict TypeScript check
+        run: npm exec --yes --package=typescript@7.0.2 -- tsc --strict --noEmit --target ES2022 --module ESNext --moduleResolution bundler --allowImportingTsExtensions src/app.ts src/redirects.ts
+      - name: Deterministic build and integrity
+        run: node test/verify-build.mjs

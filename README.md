@@ -4,6 +4,8 @@
 
 Harlume is an early preview of a privacy-first browser network diagnostics tool. It turns a HAR recording into a small redirect report you can share with support. It runs as one offline HTML file.
 
+[Open the Harlume workspace](https://0xsan7.github.io/harlume/#workspace) or select **Try the example** on the landing page to inspect the synthetic report shown in the hero.
+
 ## Install and use
 
 Download `Harlume.html` and `Harlume.html.sha256` from the [GitHub Releases page](https://github.com/0xsan7/harlume/releases) and place them together. Verify the file with `shasum -a 256 -c Harlume.html.sha256` on macOS or `sha256sum -c Harlume.html.sha256` on Linux. No installation, server or build step is required. The screenshots and workspace controls below describe the checked-in build. The [v0.1.0-alpha pre-release](https://github.com/0xsan7/harlume/releases/tag/v0.1.0-alpha) is the original preview.
@@ -18,6 +20,8 @@ To try it without a recording, choose a built-in synthetic capture and select **
 The workspace follows the system color scheme until you switch the theme. The choice lasts for the current page session. On an HTTP(S) host, **Download offline app** downloads the same self-contained HTML served at the site root.
 
 ## Screenshots
+
+![Harlume landing page with a synthetic redirect excerpt over the Silk shader](docs/screenshots/landing.png)
 
 ![Dark-mode desktop Harlume report showing repeated synthetic redirect instructions](docs/screenshots/desktop.png)
 
@@ -36,6 +40,7 @@ The engine accepts bounded HTTP(S) HAR 1.2 input. Limits are 8 MiB, 2,500 entrie
 
 - `src/redirects.ts` parses bounded HAR input, correlates observations and formats allowlisted output.
 - `src/app.ts` handles local imports, evidence rendering and explicit clipboard interaction.
+- `src/silk.ts` draws the supplied 21st.dev Silk preset when you select **Play motion**. The initial frame is bundled in the HTML. The animation pauses rendering offscreen and in background tabs. The capture analyzer operates independently of WebGL.
 - `src/page.html` defines the interface and CSP template. `build.mjs` embeds the inline program, styles and synthetic examples in the release file.
 - `fixtures/`, `test/` and `audit/` contain synthetic inputs, tests and independent audit evidence.
 
@@ -64,6 +69,7 @@ Regenerate synthetic fixtures with `node test/make-fixtures.mjs` before rebuildi
 node test/browser.mjs
 node audit/browser.mjs
 node test/workspace.mjs
+node test/landing.mjs
 node test/hosted.mjs
 node test/chrome-comparison.mjs
 ```

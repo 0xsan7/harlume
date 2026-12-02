@@ -39,3 +39,11 @@ Harlume.html SHA-256    d0f6fde8016caab7ef7fdab17719bfa5108c49ad4859f05e47d5efbe
 Inline CSP script       sha256-rVfuc6uWbUiyyGDLkW8O/ve9PP+dYE6sNuoPn+cdShE=
 Inline CSP style        sha256-P3/kWUfgQdfVOsojQXCEnTIANBuryUK3axCRg0BC2g4=
 ```
+
+## Landing page and report workspace
+
+The new landing page pairs an excerpt from the HTTP 200 return fixture with a shortcut to its full report. The embedded Silk artwork starts as a still. Visitors can enable pointer-responsive WebGL motion. The generated HTML and downloadable app remain identical.
+
+The checked-in build passed all 66 engine tests, strict type checking, deterministic rebuild and CSP verification. Chrome passed the offline, independent, workspace, landing and loopback hosted suites. The landing suite covers keyboard entry, example fidelity, shader playback and pause, context loss, and unavailable WebGL. The system WebKit smoke passed. GPU playback was exercised with Chrome's software WebGL implementation.
+
+HTML SHA-256 `f28512c257215c8a15f6a94f1f0e294b9aba2408b4c765550e28888d05926487`.

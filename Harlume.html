@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PGKF41gFkrPZFWOjUX/kKuUDsDiIWpS80ZtliqRNfNY='; style-src 'sha256-qfl43E4SAqY76wafrLyunAS5lFhqK8oRkCkLaE6TcKc='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RONXN4X/Hqum4sJndy+4E5AhdVksUe4utM127D8To7A='; style-src 'sha256-wCv7MjT0mk/JReaO0EXAYsMgX6Ojz8eCtSgZqiWNk6M='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Harlume is a privacy-first browser network diagnostics tool for turning HAR captures into shareable redirect reports offline.">
 <title>Harlume · Redirect diagnostics</title>
@@ -105,11 +105,16 @@ select { width: 100%; padding: 8px; background: var(--surface); border: 1px soli
 .summary .note { margin-top: 7px; }
 .evidence { font-weight: 700; font-size: .875rem; margin-top: 8px; color: var(--muted); }
 .evidence[data-incomplete] { color: var(--amber); }
+.observation-labels, .observation { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(160px, .8fr); gap: 8px 18px; align-items: center; }
+.observation-labels { margin: 0 22px; padding: 11px 0; color: var(--muted); font-size: .78rem; font-weight: 700; border-bottom: 1px solid var(--line); }
 .observations { margin: 0; padding: 0 22px; list-style: none; }
-.observation { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(180px, 1fr); gap: 8px 18px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.observation { padding: 13px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.observation:target, .observation:focus { background: var(--soft); outline: 2px solid var(--focus); outline-offset: 2px; }
 .route { font: .86rem/1.6 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 .row-id { color: var(--muted); margin-right: .55em; }
 .outcome { font-size: .875rem; width: fit-content; background: var(--mint); color: var(--dark); padding: 3px 8px; border-radius: 6px; }
+a.outcome { text-underline-offset: 3px; }
+a.outcome:hover { color: var(--accent); }
 .outcome[data-uncertain] { background: var(--amber-bg); color: var(--amber); }
 .no-observations { padding: 20px 22px; border-bottom: 1px solid var(--line); }
 .share { padding: 0 22px; }
@@ -133,6 +138,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); 
   .empty { min-height: 155px; padding: 20px 15px; }
   .observations, .share { padding-inline: 15px; }
   .observation { grid-template-columns: minmax(0, 1fr); }
+  .observation-labels { margin-inline: 15px; grid-template-columns: 1fr; }
 }
 </style></head><body>
 <a class="skip" href="#workspace">Skip to workspace</a>
@@ -190,6 +196,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); 
           <p id="evidence" class="evidence"></p>
           <p class="note">Follow-ups are inferred. Browser navigation causality and root cause are unverified.</p>
         </div>
+        <div id="observation-labels" class="observation-labels" aria-hidden="true"><span>Recorded redirect instruction</span><span>Follow-up evidence</span></div>
         <ol id="observations" class="observations" role="list" aria-label="Recorded redirect responses"></ol>
         <p id="no-observations" class="no-observations note" hidden>No supported redirect responses were recorded in this capture.</p>
         <details id="share" class="share"><summary>Shareable text preview</summary>
@@ -443,6 +450,7 @@ const counts = document.querySelector             ("#counts") ;
 const evidence = document.querySelector             ("#evidence") ;
 const exampleSource = document.querySelector             ("#example-source") ;
 const observations = document.querySelector                  ("#observations") ;
+const observationLabels = document.querySelector             ("#observation-labels") ;
 const noObservations = document.querySelector             ("#no-observations") ;
 const share = document.querySelector                    ("#share") ;
 const preview = document.querySelector             ("#preview") ;
@@ -512,6 +520,8 @@ function showReport(input        , synthetic         ) {
   for (const [index, step] of steps.entries()) {
     const row = document.createElement("li");
     row.className = "observation";
+    row.id = `redirect-${index + 1}`;
+    row.tabIndex = -1;
     const route = document.createElement("span");
     route.className = "route";
     const number = document.createElement("span");
@@ -519,11 +529,18 @@ function showReport(input        , synthetic         ) {
     number.textContent = `#${index + 1} `;
     const target = step.to ? `O${step.to.origin}/R${step.to.route}` : "unknown";
     route.append(number, `O${step.from.origin}/R${step.from.route} · HTTP ${step.status} → ${target}`);
-    const outcome = document.createElement("span");
+    const outcome = step.nextStep === undefined ? document.createElement("span") : document.createElement("a");
     outcome.className = "outcome";
     outcome.toggleAttribute("data-uncertain", step.evidence !== "matched" || step.nextStatus === 0);
-    if (step.nextStep !== undefined) outcome.textContent = `Candidate follow-up #${step.nextStep}`;
-    else if (step.nextStatus === 0) outcome.textContent = "Candidate status unavailable";
+    if (outcome instanceof HTMLAnchorElement) {
+      const targetId = `redirect-${step.nextStep}`;
+      outcome.href = `#${targetId}`;
+      outcome.textContent = `Candidate follow-up #${step.nextStep}`;
+      outcome.addEventListener("click", event => {
+        event.preventDefault();
+        document.getElementById(targetId)?.focus();
+      });
+    } else if (step.nextStatus === 0) outcome.textContent = "Candidate status unavailable";
     else if (step.nextStatus !== undefined) outcome.textContent = `Candidate follow-up HTTP ${step.nextStatus}`;
     else outcome.textContent = step.evidence === "missing" ? "No candidate follow-up" : step.evidence;
     row.append(route, outcome);
@@ -531,6 +548,7 @@ function showReport(input        , synthetic         ) {
   }
 
   noObservations.hidden = count !== 0;
+  observationLabels.hidden = count === 0;
   preview.textContent = formatReport(report);
   empty.hidden = true;
   result.hidden = false;

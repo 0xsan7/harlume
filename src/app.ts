@@ -15,6 +15,7 @@ const counts = document.querySelector<HTMLElement>("#counts")!;
 const evidence = document.querySelector<HTMLElement>("#evidence")!;
 const exampleSource = document.querySelector<HTMLElement>("#example-source")!;
 const observations = document.querySelector<HTMLOListElement>("#observations")!;
+const observationLabels = document.querySelector<HTMLElement>("#observation-labels")!;
 const noObservations = document.querySelector<HTMLElement>("#no-observations")!;
 const share = document.querySelector<HTMLDetailsElement>("#share")!;
 const preview = document.querySelector<HTMLElement>("#preview")!;
@@ -84,6 +85,8 @@ function showReport(input: string, synthetic: boolean) {
   for (const [index, step] of steps.entries()) {
     const row = document.createElement("li");
     row.className = "observation";
+    row.id = `redirect-${index + 1}`;
+    row.tabIndex = -1;
     const route = document.createElement("span");
     route.className = "route";
     const number = document.createElement("span");
@@ -91,11 +94,18 @@ function showReport(input: string, synthetic: boolean) {
     number.textContent = `#${index + 1} `;
     const target = step.to ? `O${step.to.origin}/R${step.to.route}` : "unknown";
     route.append(number, `O${step.from.origin}/R${step.from.route} · HTTP ${step.status} → ${target}`);
-    const outcome = document.createElement("span");
+    const outcome = step.nextStep === undefined ? document.createElement("span") : document.createElement("a");
     outcome.className = "outcome";
     outcome.toggleAttribute("data-uncertain", step.evidence !== "matched" || step.nextStatus === 0);
-    if (step.nextStep !== undefined) outcome.textContent = `Candidate follow-up #${step.nextStep}`;
-    else if (step.nextStatus === 0) outcome.textContent = "Candidate status unavailable";
+    if (outcome instanceof HTMLAnchorElement) {
+      const targetId = `redirect-${step.nextStep}`;
+      outcome.href = `#${targetId}`;
+      outcome.textContent = `Candidate follow-up #${step.nextStep}`;
+      outcome.addEventListener("click", event => {
+        event.preventDefault();
+        document.getElementById(targetId)?.focus();
+      });
+    } else if (step.nextStatus === 0) outcome.textContent = "Candidate status unavailable";
     else if (step.nextStatus !== undefined) outcome.textContent = `Candidate follow-up HTTP ${step.nextStatus}`;
     else outcome.textContent = step.evidence === "missing" ? "No candidate follow-up" : step.evidence;
     row.append(route, outcome);
@@ -103,6 +113,7 @@ function showReport(input: string, synthetic: boolean) {
   }
 
   noObservations.hidden = count !== 0;
+  observationLabels.hidden = count === 0;
   preview.textContent = formatReport(report);
   empty.hidden = true;
   result.hidden = false;

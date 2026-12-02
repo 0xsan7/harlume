@@ -2,7 +2,7 @@
 
 ## 2 December 2026
 
-**Staged for a first public preview.** The public [0xsan7/harlume repository](https://github.com/0xsan7/harlume) was created and GitHub Private Vulnerability Reporting was verified. The owner must approve Apache-2.0 and authorize publication. No reviewer sessions have been conducted.
+**Staged for a first public preview.** The public [0xsan7/harlume repository](https://github.com/0xsan7/harlume) was created and GitHub Private Vulnerability Reporting was verified. The owner approved Apache-2.0 and authorized publication after CI passes. No reviewer sessions have been conducted.
 
 - **Rebrand.** Renamed the staged repository to `harlume`, rebuilt `Harlume.html`, and refreshed both screenshots and all three example exports. The engine changed only the export heading. The controller, fixtures, and engine test expectations were preserved. The audit documents retain the original project name and historical checksums.
 - **MVP.** Added the responsive import and report workspace, clear/reset, keyboard controls, an exact shareable text preview, and three embedded synthetic captures. Added the reviewer packet, contribution and security guidance, extended Chrome coverage, and a repeatable system WebKit smoke test.

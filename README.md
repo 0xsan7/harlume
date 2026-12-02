@@ -82,4 +82,4 @@ The alpha covers recorded HTTP redirects. Ordinary HAR evidence cannot establish
 
 ## Contribute
 
-See [contributing](CONTRIBUTING.md) and [private security reporting](SECURITY.md). Apache-2.0 is proposed for the first public release. The draft text is staged under `licenses/` pending owner approval. See [v0.1.0-alpha release notes](RELEASE-NOTES.md).
+See [contributing](CONTRIBUTING.md) and [private security reporting](SECURITY.md). Harlume is licensed under the [Apache License 2.0](LICENSE). See [v0.1.0-alpha release notes](RELEASE-NOTES.md).

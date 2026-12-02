@@ -1,0 +1,40 @@
+name: Optional GitHub Pages
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: node test/verify-build.mjs
+      - uses: actions/configure-pages@v5
+      - name: Stage only the verified HTML and checksum
+        run: |
+          mkdir pages
+          cp Harlume.html pages/index.html
+          cp Harlume.html pages/Harlume.html
+          cp Harlume.html.sha256 pages/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: pages
+      - id: deployment
+        uses: actions/deploy-pages@v4

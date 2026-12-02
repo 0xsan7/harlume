@@ -11,7 +11,7 @@ const browser = await chromium.launch({
   args: ["--disable-webgl"],
 });
 try {
-  const context = await browser.newContext({ offline: true, reducedMotion: "no-preference" });
+  const context = await browser.newContext({ offline: true, hasTouch: true, reducedMotion: "no-preference" });
   const requests = [];
   context.on("request", request => requests.push(request.url()));
   const page = await context.newPage();
@@ -29,8 +29,33 @@ try {
   await page.getByRole("button", { name: "Try the example" }).press("Enter");
   assert.equal(await page.locator("#preview").textContent(), expected);
   assert.equal(await page.evaluate(() => document.activeElement.id), "report-label");
+
+  for (const [width, height, stacked] of [[320, 568, true], [390, 844, true], [740, 360, true], [768, 1024, true], [1024, 768, false]]) {
+    await page.setViewportSize({ width, height });
+    const how = page.getByRole("region", { name: "How it works" });
+    const privacy = page.getByRole("region", { name: "Privacy" });
+    const first = await how.boundingBox();
+    const second = await privacy.boundingBox();
+    if (stacked) {
+      assert.equal(first.x, second.x);
+      assert.equal(first.width, second.width);
+      assert.ok(second.y >= first.y + first.height + 16, `Guidance should stack at ${width}px`);
+    } else {
+      assert.equal(first.y, second.y);
+      assert.ok(second.x >= first.x + first.width, "Guidance columns should not overlap");
+    }
+    for (const [target, id, title] of [[how, "how-it-works", "How it works"], [privacy, "privacy", "Privacy"]]) {
+      assert.ok(await target.locator("p").evaluate(p => parseFloat(getComputedStyle(p).fontSize) >= 16));
+      const link = page.getByRole("link", { name: title, exact: true });
+      if (stacked) await link.tap();
+      else await link.press("Enter");
+      assert.deepEqual(await page.evaluate(() => [location.hash, document.activeElement.id]), ["#" + id, id]);
+      const heading = await target.getByRole("heading").boundingBox();
+      assert.ok(heading.y >= 0 && heading.y + heading.height <= height, `${title} should be visible at ${width}px`);
+    }
+  }
   assert.deepEqual(requests, [app]);
-  console.log("Landing: static Silk artwork, keyboard entry, matching example and offline operation passed with WebGL disabled.");
+  console.log("Landing: static Silk artwork, matching example, responsive guidance and touch/keyboard navigation passed offline with WebGL disabled.");
 } finally {
   await browser.close();
 }

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rH8SY1u4LH50ze6Rc3a81Brf7TslHNEBmlCBRIWLxZA='; style-src 'sha256-TiFJomFdGPggMq9nHt0IkZzqFFt7ejUu40sxi3uhjJ4='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rH8SY1u4LH50ze6Rc3a81Brf7TslHNEBmlCBRIWLxZA='; style-src 'sha256-UtxjRnD+sIS8G96pZL9Q+C+B7omYWBvNjNGcNgI0ysU='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Harlume is a privacy-first browser network diagnostics tool for turning HAR captures into shareable redirect reports offline.">
 <title>Harlume · Redirect diagnostics</title>
@@ -151,9 +151,13 @@ a.outcome { text-underline-offset: 3px; }
 .no-observations { padding-block: 16px; }
 summary { cursor: pointer; min-height: 44px; padding-block: 13px; font-size: .875rem; font-weight: 650; color: var(--accent); }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px; font: .81rem/1.7 ui-monospace, Menlo, Consolas, monospace; }
-.guidance { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 8%; margin-block: clamp(28px, 4vw, 56px); border-top: 1px solid var(--line); padding-top: 22px; }
-.guidance p { margin-top: 7px; max-width: 62ch; }
-.guidance h2 { display: flex; align-items: center; gap: 9px; }
+.guidance { display: grid; gap: 24px clamp(24px, 5vw, 72px); margin-block: clamp(28px, 4vw, 56px); }
+.guidance section { min-width: 0; padding-top: 20px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.guidance p { margin-top: 8px; max-width: 62ch; font-size: 1rem; line-height: 1.6; }
+.guidance section:target h2 { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+@media (min-width: 56rem) {
+  .guidance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 footer { border-top: 1px solid var(--line); }
 footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 18px; color: var(--muted); font-size: .83rem; }
@@ -170,7 +174,7 @@ footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; 
   header .shell { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding-top: 10px; }
   .site-nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 0 15px; }
   #theme { grid-column: 2; grid-row: 1; }
-  .workspace, .guidance { grid-template-columns: minmax(0,1fr); }
+  .workspace { grid-template-columns: minmax(0,1fr); }
   .hero { padding: 33px 16px; }
   .hero-inner { grid-template-columns: minmax(0,1fr); gap: 28px; }
   .hero::after { background: linear-gradient(115deg, rgba(14,9,34,.80), rgba(14,9,34,.35) 70%); }
@@ -307,13 +311,13 @@ footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; 
     </section>
   </div>
   <div class="guidance">
-    <section id="how-it-works" aria-labelledby="guide-label">
-    <h2 id="guide-label">How it works</h2>
-    <p class="note">Import a HAR 1.2 file, review recorded redirect instructions and possible follow-ups, then copy the exact preview into a support ticket. O1/R1 represents a numbered origin and endpoint for this report.</p>
+    <section id="how-it-works" aria-labelledby="guide-label" tabindex="-1">
+      <h2 id="guide-label">How it works</h2>
+      <p class="note">Import a HAR 1.2 file, review recorded redirect instructions and possible follow-ups, then copy the exact preview into a support ticket. O1/R1 represents a numbered origin and endpoint for this report.</p>
     </section>
-    <section id="privacy" aria-labelledby="privacy-label">
-    <h2 id="privacy-label">Privacy</h2>
-    <p class="note">Raw HARs can contain URLs, headers, cookies, query values and bodies. Harlume keeps those fields and filenames out of the report. It shares numbered endpoints, status codes and relationships. Review what those patterns reveal before sharing.</p>
+    <section id="privacy" aria-labelledby="privacy-label" tabindex="-1">
+      <h2 id="privacy-label">Privacy</h2>
+      <p class="note">Raw HARs can contain URLs, headers, cookies, query values and bodies. Harlume keeps those fields and filenames out of the report. It shares numbered endpoints, status codes and relationships. Review what those patterns reveal before sharing.</p>
     </section>
   </div>
   <noscript>This file requires JavaScript for local analysis.</noscript>

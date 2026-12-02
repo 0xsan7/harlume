@@ -22,6 +22,25 @@ const copy = document.querySelector<HTMLButtonElement>("#copy")!;
 const reset = document.querySelector<HTMLButtonElement>("#reset")!;
 let selection = 0;
 
+const theme = document.querySelector<HTMLButtonElement>("#theme")!;
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+let manuallySetTheme = false;
+function setTheme(dark: boolean) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  theme.textContent = dark ? "Light mode" : "Dark mode";
+}
+setTheme(systemTheme.matches);
+theme.hidden = false;
+theme.addEventListener("click", () => {
+  manuallySetTheme = true;
+  setTheme(document.documentElement.dataset.theme !== "dark");
+});
+systemTheme.addEventListener("change", event => {
+  if (!manuallySetTheme) setTheme(event.matches);
+});
+if (location.protocol === "https:" || location.protocol === "http:")
+  document.querySelector<HTMLElement>("#offline-download")!.hidden = false;
+
 function announce(message: string, error = false) {
   status.textContent = message;
   status.dataset.state = error ? "error" : "";

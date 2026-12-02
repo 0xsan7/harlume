@@ -32,6 +32,10 @@ try {
     await page.screenshot({path:process.env.HARLUME_SCREEN_DIR+"/empty.png"});
   }
   await page.keyboard.press("Tab");
+  assert.equal(await page.locator(".skip").evaluate(link=>link===document.activeElement),true);
+  await page.keyboard.press("Enter");
+  assert.equal(await page.evaluate(()=>document.activeElement.id),"workspace");
+  await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(()=>document.activeElement.id),"choose");
   const picked = page.waitForEvent("filechooser");
   await page.keyboard.press("Enter");

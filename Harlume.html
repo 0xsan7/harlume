@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RONXN4X/Hqum4sJndy+4E5AhdVksUe4utM127D8To7A='; style-src 'sha256-wCv7MjT0mk/JReaO0EXAYsMgX6Ojz8eCtSgZqiWNk6M='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rVfuc6uWbUiyyGDLkW8O/ve9PP+dYE6sNuoPn+cdShE='; style-src 'sha256-3AFHyQBEPGArxhlxqTLgrTVPcYGL3s8R5TIQIs3ERhc='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Harlume is a privacy-first browser network diagnostics tool for turning HAR captures into shareable redirect reports offline.">
 <title>Harlume · Redirect diagnostics</title>
@@ -98,7 +98,9 @@ button:disabled { color: var(--disabled); border-color: var(--line); background:
 select { width: 100%; padding: 8px; background: var(--surface); border: 1px solid var(--field-line); color: var(--ink); }
 .report { overflow: hidden; }
 .report-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
-.actions { display: flex; gap: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.export-status { flex-basis: 100%; color: var(--accent); }
+.export-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; }
 .empty { display: grid; align-content: center; padding: 32px 22px; min-height: 242px; }
 .empty p { margin-top: 6px; max-width: 40ch; }
 .summary { padding: 18px 22px; background: var(--soft); }
@@ -184,8 +186,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); 
         <h2 id="report-label">Diagnostic report</h2>
         <div class="actions">
           <button type="button" id="reset" disabled>Clear</button>
+          <button type="button" id="save-text" disabled>Save text</button>
           <button type="button" id="copy" class="primary" disabled>Copy report</button>
         </div>
+        <p id="export-status" class="export-status note" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
       <div id="empty" class="empty"><h3 id="empty-title">No capture loaded</h3><p id="empty-hint" class="note">Import a HAR or load a synthetic example to see the redirect evidence here.</p></div>
       <div id="result" hidden>
@@ -455,6 +459,8 @@ const noObservations = document.querySelector             ("#no-observations") ;
 const share = document.querySelector                    ("#share") ;
 const preview = document.querySelector             ("#preview") ;
 const copy = document.querySelector                   ("#copy") ;
+const saveText = document.querySelector                   ("#save-text") ;
+const exportStatus = document.querySelector             ("#export-status") ;
 const reset = document.querySelector                   ("#reset") ;
 let selection = 0;
 
@@ -499,6 +505,8 @@ function clearReport() {
   result.hidden = true;
   empty.hidden = false;
   copy.disabled = true;
+  saveText.disabled = true;
+  exportStatus.textContent = "";
   setProcessing(false);
 }
 
@@ -553,6 +561,7 @@ function showReport(input        , synthetic         ) {
   empty.hidden = true;
   result.hidden = false;
   copy.disabled = false;
+  saveText.disabled = false;
   announce(synthetic ? "Synthetic report ready. Review the preview before copying." : "Report ready. Review the preview before copying.");
 }
 
@@ -636,7 +645,7 @@ copy.addEventListener("click", async () => {
   const current = selection;
   try {
     await navigator.clipboard.writeText(preview.textContent ?? "");
-    if (current === selection) announce("Report copied.");
+    if (current === selection) exportStatus.textContent = "Report copied.";
   } catch {
     if (current !== selection) return;
     share.open = true;
@@ -647,9 +656,23 @@ copy.addEventListener("click", async () => {
     if (selected) {
       selected.removeAllRanges();
       selected.addRange(range);
-      announce("Report selected. Use your browser’s Copy command.");
-    } else announce("Use the shareable text preview to select and copy the report.");
+      exportStatus.textContent = "Report selected. Use your browser’s Copy command.";
+    } else exportStatus.textContent = "Use the shareable text preview to select and copy the report.";
   }
+});
+
+saveText.addEventListener("click", () => {
+  const text = preview.textContent;
+  if (!text) return;
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "harlume-report.txt";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  exportStatus.textContent = "Report download requested.";
 });
 
 })();</script></body></html>

@@ -20,6 +20,8 @@ const noObservations = document.querySelector<HTMLElement>("#no-observations")!;
 const share = document.querySelector<HTMLDetailsElement>("#share")!;
 const preview = document.querySelector<HTMLElement>("#preview")!;
 const copy = document.querySelector<HTMLButtonElement>("#copy")!;
+const saveText = document.querySelector<HTMLButtonElement>("#save-text")!;
+const exportStatus = document.querySelector<HTMLElement>("#export-status")!;
 const reset = document.querySelector<HTMLButtonElement>("#reset")!;
 let selection = 0;
 
@@ -64,6 +66,8 @@ function clearReport() {
   result.hidden = true;
   empty.hidden = false;
   copy.disabled = true;
+  saveText.disabled = true;
+  exportStatus.textContent = "";
   setProcessing(false);
 }
 
@@ -118,6 +122,7 @@ function showReport(input: string, synthetic: boolean) {
   empty.hidden = true;
   result.hidden = false;
   copy.disabled = false;
+  saveText.disabled = false;
   announce(synthetic ? "Synthetic report ready. Review the preview before copying." : "Report ready. Review the preview before copying.");
 }
 
@@ -201,7 +206,7 @@ copy.addEventListener("click", async () => {
   const current = selection;
   try {
     await navigator.clipboard.writeText(preview.textContent ?? "");
-    if (current === selection) announce("Report copied.");
+    if (current === selection) exportStatus.textContent = "Report copied.";
   } catch {
     if (current !== selection) return;
     share.open = true;
@@ -212,7 +217,21 @@ copy.addEventListener("click", async () => {
     if (selected) {
       selected.removeAllRanges();
       selected.addRange(range);
-      announce("Report selected. Use your browser’s Copy command.");
-    } else announce("Use the shareable text preview to select and copy the report.");
+      exportStatus.textContent = "Report selected. Use your browser’s Copy command.";
+    } else exportStatus.textContent = "Use the shareable text preview to select and copy the report.";
   }
+});
+
+saveText.addEventListener("click", () => {
+  const text = preview.textContent;
+  if (!text) return;
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "harlume-report.txt";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  exportStatus.textContent = "Report download requested.";
 });

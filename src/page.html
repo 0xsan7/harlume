@@ -98,7 +98,9 @@ button:disabled { color: var(--disabled); border-color: var(--line); background:
 select { width: 100%; padding: 8px; background: var(--surface); border: 1px solid var(--field-line); color: var(--ink); }
 .report { overflow: hidden; }
 .report-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
-.actions { display: flex; gap: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.export-status { flex-basis: 100%; color: var(--accent); }
+.export-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; }
 .empty { display: grid; align-content: center; padding: 32px 22px; min-height: 242px; }
 .empty p { margin-top: 6px; max-width: 40ch; }
 .summary { padding: 18px 22px; background: var(--soft); }
@@ -184,8 +186,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); 
         <h2 id="report-label">Diagnostic report</h2>
         <div class="actions">
           <button type="button" id="reset" disabled>Clear</button>
+          <button type="button" id="save-text" disabled>Save text</button>
           <button type="button" id="copy" class="primary" disabled>Copy report</button>
         </div>
+        <p id="export-status" class="export-status note" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
       <div id="empty" class="empty"><h3 id="empty-title">No capture loaded</h3><p id="empty-hint" class="note">Import a HAR or load a synthetic example to see the redirect evidence here.</p></div>
       <div id="result" hidden>

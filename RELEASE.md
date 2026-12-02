@@ -40,10 +40,18 @@ Inline CSP script       sha256-rVfuc6uWbUiyyGDLkW8O/ve9PP+dYE6sNuoPn+cdShE=
 Inline CSP style        sha256-P3/kWUfgQdfVOsojQXCEnTIANBuryUK3axCRg0BC2g4=
 ```
 
-## Landing page and report workspace
+## Initial landing page and report workspace
 
-The new landing page pairs an excerpt from the HTTP 200 return fixture with a shortcut to its full report. The embedded Silk artwork starts as a still. Visitors can enable pointer-responsive WebGL motion. The generated HTML and downloadable app remain identical.
+The initial landing page paired an excerpt from the HTTP 200 return fixture with a shortcut to its full report. That version offered optional pointer-responsive WebGL motion. The generated HTML and downloadable app remain identical.
 
-The checked-in build passed all 66 engine tests, strict type checking, deterministic rebuild and CSP verification. Chrome passed the offline, independent, workspace, landing and loopback hosted suites. The landing suite covers keyboard entry, example fidelity, shader playback and pause, context loss, and unavailable WebGL. The system WebKit smoke passed. GPU playback was exercised with Chrome's software WebGL implementation.
+That build passed all 66 engine tests, strict type checking, deterministic rebuild and CSP verification. Chrome passed the offline, independent, workspace, landing and loopback hosted suites. The landing suite covers keyboard entry, example fidelity, shader playback and pause, context loss, and unavailable WebGL. The system WebKit smoke passed. GPU playback was exercised with Chrome's software WebGL implementation.
 
 HTML SHA-256 `f28512c257215c8a15f6a94f1f0e294b9aba2408b4c765550e28888d05926487`.
+
+## Violet theme and static Silk artwork
+
+Both color schemes now use the Silk artwork’s violet palette across navigation, controls, reports, and endpoint diagrams. The landing page draws the embedded poster once. The WebGL renderer, animation loop, pointer tracking and playback control have been removed. Amber marks uncertainty, and rose marks import errors.
+
+The landing test now checks that the artwork stays still after pointer movement and a motion-preference change with WebGL disabled. Keyboard entry, the synthetic example and offline request assertions remain covered.
+
+HTML SHA-256 `7923d4b1fd712d8913b301ff471750c3886f6f69c7fa52f2362aacb7dcaf9ec7`.

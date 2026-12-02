@@ -40,7 +40,7 @@ The engine accepts bounded HTTP(S) HAR 1.2 input. Limits are 8 MiB, 2,500 entrie
 
 - `src/redirects.ts` parses bounded HAR input, correlates observations and formats allowlisted output.
 - `src/app.ts` handles local imports, evidence rendering and explicit clipboard interaction.
-- `src/silk.ts` draws the supplied 21st.dev Silk preset when you select **Play motion**. The initial frame is bundled in the HTML. The animation pauses rendering offscreen and in background tabs. The capture analyzer operates independently of WebGL.
+- `src/silk-poster.webp` is a still frame from the supplied 21st.dev Silk shader. The build embeds it in the HTML alongside the violet light and dark themes.
 - `src/page.html` defines the interface and CSP template. `build.mjs` embeds the inline program, styles and synthetic examples in the release file.
 - `fixtures/`, `test/` and `audit/` contain synthetic inputs, tests and independent audit evidence.
 

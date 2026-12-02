@@ -93,14 +93,21 @@ try {
   assert.deepEqual(downloads, ["harlume-report.txt"]);
   assert.deepEqual(requests.filter(url => !url.startsWith("blob:")), [app]);
   assert.deepEqual(problems, []);
-  const blockedImage = await page.evaluate(() => new Promise(resolve => {
+  const remoteImage = "https://asset.example.test/favicon.svg";
+  let reachedNetwork = false;
+  await context.route(remoteImage, route => {
+    reachedNetwork = true;
+    return route.abort();
+  });
+  const blockedImage = await page.evaluate(src => new Promise(resolve => {
     document.addEventListener("securitypolicyviolation", event => resolve(event.effectiveDirective), { once: true });
     const image = new Image();
-    image.src = "https://asset.example.test/favicon.svg";
+    image.src = src;
     document.body.append(image);
-  }));
+  }), remoteImage);
   assert.equal(blockedImage, "img-src");
-  assert.deepEqual(requests.filter(url => !url.startsWith("blob:")), [app]);
+  // Chromium can report an attempted request even when CSP prevents dispatch.
+  assert.equal(reachedNetwork, false);
   console.log("Workspace: system/manual themes, three viewports, measured text contrast, keyboard timeline, exact explicit text download and offline isolation passed.");
 } finally {
   await browser.close();

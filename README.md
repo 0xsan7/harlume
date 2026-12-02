@@ -6,18 +6,20 @@ Harlume is an early preview of a privacy-first browser network diagnostics tool.
 
 ## Install and use
 
-Download `Harlume.html` and `Harlume.html.sha256` from the [GitHub Releases page](https://github.com/0xsan7/harlume/releases) once the preview is published and place them together. Verify the file with `shasum -a 256 -c Harlume.html.sha256` on macOS or `sha256sum -c Harlume.html.sha256` on Linux. No installation, server or build step is required.
+Download `Harlume.html` and `Harlume.html.sha256` from the [GitHub Releases page](https://github.com/0xsan7/harlume/releases) and place them together. Verify the file with `shasum -a 256 -c Harlume.html.sha256` on macOS or `sha256sum -c Harlume.html.sha256` on Linux. No installation, server or build step is required. The screenshots and workspace controls below describe the checked-in build. The [v0.1.0-alpha pre-release](https://github.com/0xsan7/harlume/releases/tag/v0.1.0-alpha) is the original preview.
 
 1. Open [Harlume.html](Harlume.html) directly in a browser. Choose a HAR 1.2 file or drop it onto the import area.
 2. Read the diagnostic summary and recorded responses. The report identifies inferred follow-ups and flags ambiguous or incomplete evidence.
-3. Open **Shareable text preview** to review the exact text. Choose **Copy report** to copy it. If the browser denies clipboard access, Harlume opens the preview and selects the text for manual copying.
+3. Use the numbered candidate links to focus a possible follow-up in the timeline. Open **Shareable text preview** to inspect the exact output. **Copy report** copies it, and **Save text** downloads the same text. If the browser denies clipboard access, Harlume opens the preview and selects the text for manual copying.
 4. Choose **Clear** to remove the report from the page. Any previously copied text remains on your clipboard.
 
 To try it without a recording, choose a built-in synthetic capture and select **Load**. **Repeated instructions** shows a recurring redirect instruction, **HTTP 200 return** shows a candidate return to the original origin, and **Ambiguous follow-up** shows competing candidates and a missing candidate. All three examples work offline. The [reviewer exercise](evaluation/README.md) includes the exported texts, handwritten comparisons, a scoring key, and a blank results table.
 
+The workspace follows the system color scheme until you switch the theme. The choice lasts for the current page session. On an HTTP(S) host, **Download offline app** downloads the same self-contained HTML served at the site root.
+
 ## Screenshots
 
-![Desktop Harlume report showing repeated synthetic redirect instructions](docs/screenshots/desktop.png)
+![Dark-mode desktop Harlume report showing repeated synthetic redirect instructions](docs/screenshots/desktop.png)
 
 [Mobile screenshot with ambiguous synthetic evidence](docs/screenshots/mobile.png)
 
@@ -61,10 +63,12 @@ Regenerate synthetic fixtures with `node test/make-fixtures.mjs` before rebuildi
 ```sh
 node test/browser.mjs
 node audit/browser.mjs
+node test/workspace.mjs
+node test/hosted.mjs
 node test/chrome-comparison.mjs
 ```
 
-The Chrome tests cover offline import and copy, simulated clipboard denial, evidence semantics, sensitive-data canaries, and network/CSP checks. The comparison uses the installed DevTools importer and sanitized writer on a synthetic fixture.
+The Chrome tests cover offline import and copy, simulated clipboard denial, evidence semantics, sensitive-data canaries, keyboard navigation and theme contrast, explicit text download, and network/CSP checks. The hosted test uses a local HTTP server unless `HARLUME_TEST_URL` points at the matching deployed build. The comparison uses the installed DevTools importer and sanitized writer on a synthetic fixture. See [Pages setup and rollback](docs/publishing.md#static-deployment-and-rollback).
 
 On macOS with Command Line Tools, the optional system WebKit smoke test installs no browser package:
 
